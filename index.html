@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ed">
+  <title>PR Ready — pull request checklist</title>
+  <style>
+    :root { color-scheme: light; --ink:#17201d; --muted:#63706a; --line:#d8ddd7; --paper:#fbfaf7; --green:#246b52; --mint:#e3f1e8; --amber:#f2bc68; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f4f2ed; color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .wrap { max-width:900px; margin:0 auto; padding:42px 22px 64px; }
+    header { padding:26px 28px 30px; background:#173e32; color:#fff; border-radius:22px; position:relative; overflow:hidden; }
+    header:after { content:""; width:190px; height:190px; border:1px solid #ffffff30; border-radius:50%; position:absolute; right:-45px; top:-85px; box-shadow:0 0 0 26px #ffffff0d,0 0 0 54px #ffffff0a; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.14em; font-size:.75rem; color:#c1dfc9; font-weight:700; }
+    h1 { margin:10px 0 6px; font-size:clamp(2rem,6vw,3.1rem); line-height:1.05; letter-spacing:-.04em; }
+    header p { max-width:600px; margin:10px 0 0; color:#e2eee6; }
+    .card { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:22px; margin-top:18px; box-shadow:0 5px 18px #23362d08; }
+    .project-row { display:flex; gap:16px; align-items:end; flex-wrap:wrap; }
+    .project-row label { flex:1 1 280px; font-weight:650; }
+    input[type=text] { display:block; width:100%; margin-top:7px; border:1px solid #b9c4bc; border-radius:10px; padding:12px 13px; font:inherit; background:white; color:var(--ink); }
+    input:focus-visible, button:focus-visible, a:focus-visible { outline:3px solid #e09a38; outline-offset:3px; }
+    .meter { flex:1 1 220px; min-width:200px; }
+    .meter-top { display:flex; justify-content:space-between; font-size:.9rem; color:var(--muted); margin-bottom:7px; }
+    progress { width:100%; height:10px; accent-color:var(--green); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:18px; }
+    fieldset { min-width:0; border:1px solid var(--line); border-radius:16px; background:var(--paper); padding:17px 19px 10px; }
+    legend { padding:0 7px; font-size:1.08rem; font-weight:750; }
+    .hint { color:var(--muted); font-size:.9rem; margin:-3px 0 10px; }
+    .check { display:flex; gap:11px; align-items:flex-start; padding:10px 0; border-top:1px solid #e8ebe6; cursor:pointer; }
+    .check input { width:19px; height:19px; margin:3px 0 0; flex:0 0 auto; accent-color:var(--green); }
+    .check span { line-height:1.4; }
+    .check input:checked + span { color:#67736d; text-decoration:line-through; text-decoration-color:#9aa69e; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    button { border:0; border-radius:10px; padding:11px 15px; font:inherit; font-weight:700; cursor:pointer; }
+    .primary { background:var(--green); color:white; }
+    .secondary { color:var(--green); background:var(--mint); }
+    .quiet { background:transparent; color:var(--muted); text-decoration:underline; }
+    #status { min-height:1.5em; color:var(--green); font-size:.92rem; }
+    footer { margin:18px 4px 0; color:var(--muted); font-size:.88rem; }
+    footer a { color:var(--green); }
+    @media(max-width:650px) { .wrap{padding:18px 13px 42px} header{padding:22px 20px;border-radius:17px}.grid{grid-template-columns:1fr}.card{padding:18px} }
+    @media(prefers-reduced-motion:no-preference) { button{transition:transform .12s ease,background .12s ease} button:hover{transform:translateY(-1px)} }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">A small guide for your next contribution</div>
+      <h1>PR Ready</h1>
+      <p>A practical checklist for turning a code change into a pull request that maintainers can understand and review.</p>
+    </header>
+
+    <section class="card" aria-label="Project and progress">
+      <div class="project-row">
+        <label for="project">What are you contributing to?
+          <input id="project" type="text" placeholder="Project or repository name" autocomplete="off">
+        </label>
+        <div class="meter">
+          <div class="meter-top"><span>Your progress</span><span id="count">0 of 12 done</span></div>
+          <progress id="progress" max="12" value="0" aria-label="Checklist progress"></progress>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <fieldset>
+        <legend>1. Before you code</legend>
+        <p class="hint">Start with the project’s own guidance.</p>
+        <label class="check"><input type="checkbox"><span>Read the contribution guide and code of conduct.</span></label>
+        <label class="check"><input type="checkbox"><span>Check existing issues and pull requests for related work.</span></label>
+        <label class="check"><input type="checkbox"><span>Link the change to an issue or explain why it is needed.</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>2. Make the change</legend>
+        <p class="hint">Keep the patch focused and easy to follow.</p>
+        <label class="check"><input type="checkbox"><span>Make one clear change with a small, reviewable scope.</span></label>
+        <label class="check"><input type="checkbox"><span>Follow the project’s naming, formatting, and style conventions.</span></label>
+        <label class="check"><input type="checkbox"><span>Add or update tests for behavior that changed.</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>3. Check your work</legend>
+        <p class="hint">Leave the branch in a state someone else can run.</p>
+        <label class="check"><input type="checkbox"><span>Run the relevant tests, formatter, or linter.</span></label>
+        <label class="check"><input type="checkbox"><span>Review the diff for accidental files, secrets, or debug code.</span></label>
+        <label class="check"><input type="checkbox"><span>Update docs or release notes if users will notice the change.</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>4. Open the pull request</legend>
+        <p class="hint">Give maintainers the context they need.</p>
+        <label class="check"><input type="checkbox"><span>Write a title that says what changed.</span></label>
+        <label class="check"><input type="checkbox"><span>Explain the problem, solution, and how you tested it.</span></label>
+        <label class="check"><input type="checkbox"><span>Link the issue and add screenshots for visual changes.</span></label>
+      </fieldset>
+    </div>
+
+    <section class="card">
+      <div class="actions">
+        <button class="primary" id="copy">Copy PR summary</button>
+        <button class="secondary" id="clear">Clear checklist</button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+    <footer>Progress is saved only in this browser on this device. No account, analytics, or external service is used. <a href="https://github.com/vaakdevkrd-cmd/pr-ready-checklist">View the source</a>.</footer>
+  </main>
+  <script>
+    const key = "pr-ready-checklist-v1";
+    const checks = Array.from(document.querySelectorAll(".check input"));
+    const project = document.getElementById("project");
+    const progress = document.getElementById("progress");
+    const count = document.getElementById("count");
+    const status = document.getElementById("status");
+    function readSaved() {
+      try { return JSON.parse(localStorage.getItem(key) || "{}"); }
+      catch { return {}; }
+    }
+    function save() {
+      const state = { project: project.value, checks: checks.map(input => input.checked) };
+      try { localStorage.setItem(key, JSON.stringify(state)); }
+      catch { status.textContent = "Could not save in this browser."; }
+    }
+    function update() {
+      const done = checks.filter(input => input.checked).length;
+      progress.value = done;
+      count.textContent = done + " of " + checks.length + " done";
+      save();
+    }
+    const saved = readSaved();
+    project.value = saved.project || "";
+    checks.forEach((input, index) => { input.checked = Boolean(saved.checks && saved.checks[index]); });
+    update();
+    checks.forEach(input => input.addEventListener("change", update));
+    project.addEventListener("input", update);
+    document.getElementById("clear").addEventListener("click", () => {
+      checks.forEach(input => { input.checked = false; });
+      project.value = "";
+      update();
+      status.textContent = "Checklist cleared.";
+    });
+    document.getElementById("copy").addEventListener("click", async () => {
+      const done = checks.filter(input => input.checked).length;
+      const title = project.value.trim() || "My contribution";
+      const nl = String.fromCharCode(10);
+      const summary = "## " + title + nl + nl + done + " of " + checks.length + " preparation steps complete." + nl + nl + "### Change" + nl + "<!-- What does this pull request do? -->" + nl + nl + "### Testing" + nl + "<!-- What did you run? -->" + nl + nl + "### Checklist" + nl + checks.map(input => (input.checked ? "- [x] " : "- [ ] ") + input.nextElementSibling.textContent).join(nl);
+      try {
+        await navigator.clipboard.writeText(summary);
+        status.textContent = "PR summary copied. Paste it into your pull request.";
+      } catch {
+        status.textContent = "Clipboard access was blocked. Copy this checklist manually from the page.";
+      }
+    });
+  </script>
+</body>
+</html>
